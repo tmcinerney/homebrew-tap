@@ -2,13 +2,12 @@ cask "kensington-konnect" do
   version "2.3.28"
   sha256 "136d73e6a35cd1eba475677d117f1fa3b2501dffb493e01b8de32e89e9c88aa7"
 
-  url "https://kensingtonsoftware.azureedge.net/software/version/konnectpro/KonnectSetup.pkg",
-      verified: "kensingtonsoftware.azureedge.net/"
+  url "https://kensingtonsoftware.azureedge.net/software/version/konnectpro/KonnectSetup.pkg"
   name "Kensington Konnect"
   desc "Customization software for Kensington trackballs and mice"
   homepage "https://www.kensington.com/software/hub/"
 
-  depends_on macos: ">= :big_sur"
+  depends_on macos: :big_sur
 
   pkg "KonnectSetup.pkg"
 
