@@ -8,7 +8,7 @@ cask "soundscope" do
   homepage "https://github.com/tmcinerney/SoundScope"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "SoundScope.app"
   audio_unit_plugin "SoundScopeSend.component"
