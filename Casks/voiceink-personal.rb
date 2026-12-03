@@ -1,6 +1,6 @@
 cask "voiceink-personal" do
-  version "2.27.3"
-  sha256 "bb264c2fd5f61c5982da6c71489b01ac6ea71cee8005dae60858f9c74f90c343"
+  version "2.27.5"
+  sha256 "89ba6c8927e001545d865a20f04f5b5330c046604d5984eacaf49f9576bfb283"
 
   url "https://github.com/tmcinerney/VoiceInk/releases/download/personal-v#{version}/VoiceInk-#{version}-arm64.zip"
   name "VoiceInk (unofficial personal build)"
