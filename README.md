@@ -22,6 +22,14 @@ brew install tmcinerney/tap/<formula>
 | [`beckon`](https://github.com/tmcinerney/beckon) | Glove80 agent-pane status display and Herdr navigation (Rust) |
 | [`granola-cli`](https://github.com/tmcinerney/granola-cli) | Unofficial CLI for Granola meeting notes (Rust, with credential-storage fix for desktop ≥7.162) |
 
+## Casks
+
+| Cask | Description |
+|---|---|
+| [`soundscope`](https://github.com/tmcinerney/SoundScope) | Native macOS floating audio visualizer bar + zero-latency AUv2 DAW send plugin (signed & notarized) |
+| [`voiceink-personal`](https://github.com/tmcinerney/VoiceInk) | Unofficial personal build of VoiceInk (signed & notarized) |
+| `kensington-konnect` | Kensington Konnect utility |
+
 ## Beckon updates
 
 The scheduled **Update Beckon formula** workflow checks the latest public
