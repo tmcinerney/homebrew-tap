@@ -1,6 +1,6 @@
 cask "soundscope" do
-  version "0.2.2"
-  sha256 "bbaf561f44186220431b034b895bdb1ade08b755b742c452cdd4c84150a89f25"
+  version "0.3.0"
+  sha256 "bfc92d0f859863ada164706040125afd1c638273213b3307474439f1a73bd700"
 
   url "https://github.com/tmcinerney/SoundScope/releases/download/v#{version}/SoundScope-#{version}-macOS.dmg"
   name "SoundScope"
