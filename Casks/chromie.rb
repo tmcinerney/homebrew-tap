@@ -1,6 +1,6 @@
 cask "chromie" do
-  version "0.1.0"
-  sha256 "5662695a36a5e4d766461ad41a2653fe368f25fe223f1185837ae19361fc66c9"
+  version "0.1.1"
+  sha256 "985f7296409f80dd022f97cf819a806ce99094b5688f0b61274183f6d4a2e903"
 
   url "https://github.com/tmcinerney/Chromie/releases/download/v#{version}/Chromie-#{version}-macOS.dmg"
   name "Chromie"
