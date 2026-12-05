@@ -1,10 +1,10 @@
 cask "chromie" do
-  version "0.1.1"
-  sha256 "985f7296409f80dd022f97cf819a806ce99094b5688f0b61274183f6d4a2e903"
+  version "0.1.33"
+  sha256 "9dde9128802cd89fbe93c387b86d4887fa8c8abbf9c970255625208deb3f198c"
 
   url "https://github.com/tmcinerney/Chromie/releases/download/v#{version}/Chromie-#{version}-macOS.dmg"
   name "Chromie"
-  desc "Lore-grounded World of Warcraft companion overlay"
+  desc "World of Warcraft companion overlay with context-aware answers"
   homepage "https://github.com/tmcinerney/Chromie"
 
   depends_on macos: :sonoma
