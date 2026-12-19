@@ -2,7 +2,7 @@ class Devdeck < Formula
   desc "Terminal dashboard and CLI for every running devenv stack"
   homepage "https://github.com/tmcinerney/devdeck"
   url "https://github.com/tmcinerney/devdeck/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "6b239185c18c92e29acd406178311850ab2c57837270b84a6efd359c97e72fda"
+  sha256 "68fc0318824193d7daa134aae8671330f9f4d637243a493f502d1de1f518d1a4"
   license "MIT"
 
   livecheck do
