@@ -5,15 +5,19 @@ on:
     - cron: "27 9 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true # the job pushes the bump branch
 
       - name: Update the formula for the latest public release
         id: update
@@ -28,7 +32,7 @@ jobs:
           test -n "$version"
 
           # shellcheck disable=SC2016 # Ruby receives a literal regex.
-          current=$(ruby -ne 'puts $1 if %r{/refs/tags/v([^/]+)\.tar\.gz}.match($_)' Formula/devdeck.rb)
+          current=$(ruby -ne 'puts $1 if /^\s*version "([^"]+)"/.match($_)' Formula/devdeck.rb)
           if [ "$version" = "$current" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -40,17 +44,8 @@ jobs:
             exit 0
           fi
 
-          archive=$(mktemp)
-          curl --fail --location --silent --show-error \
-            "https://github.com/tmcinerney/devdeck/archive/refs/tags/v${version}.tar.gz" \
-            --output "$archive"
-          sha=$(sha256sum "$archive" | awk '{print $1}')
-          rm "$archive"
-
-          # shellcheck disable=SC2016 # Perl receives literal regexes.
-          perl -0pi -e 's{archive/refs/tags/v[^"/]+\.tar\.gz}{archive/refs/tags/v'"$version"'.tar.gz}' Formula/devdeck.rb
-          # shellcheck disable=SC2016 # Perl receives a literal checksum regex.
-          perl -0pi -e 's{sha256 "[0-9a-f]{64}"}{sha256 "'"$sha"'"}' Formula/devdeck.rb
+          # Prebuilt release binaries: rewrite the formula from the release's .sha256 files.
+          scripts/devdeck-formula.sh "$version"
 
           {
             echo "changed=true"
