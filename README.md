@@ -21,7 +21,6 @@ brew install tmcinerney/tap/<formula>
 |---|---|
 | [`beckon`](https://github.com/tmcinerney/beckon) | Glove80 agent-pane status display and Herdr navigation (Rust) |
 | [`devdeck`](https://github.com/tmcinerney/devdeck) | Terminal dashboard and CLI for every running devenv stack (Rust) |
-| [`granola-cli`](https://github.com/tmcinerney/granola-cli) | Unofficial CLI for Granola meeting notes (Rust, with credential-storage fix for desktop ≥7.162) |
 
 ## Casks
 
