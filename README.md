@@ -20,6 +20,7 @@ brew install tmcinerney/tap/<formula>
 | Formula | Description |
 |---|---|
 | [`beckon`](https://github.com/tmcinerney/beckon) | Glove80 agent-pane status display and Herdr navigation (Rust) |
+| [`devdeck`](https://github.com/tmcinerney/devdeck) | Terminal dashboard and CLI for every running devenv stack (Rust) |
 | [`granola-cli`](https://github.com/tmcinerney/granola-cli) | Unofficial CLI for Granola meeting notes (Rust, with credential-storage fix for desktop ≥7.162) |
 
 ## Casks
@@ -30,9 +31,9 @@ brew install tmcinerney/tap/<formula>
 | [`voiceink-personal`](https://github.com/tmcinerney/VoiceInk) | Unofficial personal build of VoiceInk (signed & notarized) |
 | `kensington-konnect` | Kensington Konnect utility |
 
-## Beckon updates
+## Formula updates
 
-The scheduled **Update Beckon formula** workflow checks the latest public
-Beckon release daily and opens a pull request with its source checksum. It can
-also be run manually from the Actions page. Formula changes stay reviewable;
-merging the pull request publishes the update to this tap.
+The scheduled **Update Beckon formula** and **Update devdeck formula** workflows
+check each project's latest public release daily and open a pull request with its
+source checksum. They can also be run manually from the Actions page. Formula
+changes stay reviewable; merging the pull request publishes the update to this tap.
