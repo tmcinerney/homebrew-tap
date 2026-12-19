@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Write Formula/devdeck.rb for a devdeck release, using the prebuilt (signed, notarized on
-# macOS) binaries attached to it and their published .sha256 files.
+# macOS) binaries attached to it and their published .sha256 files. From v0.2.0 the
+# release has one universal macOS binary.
 #   scripts/devdeck-formula.sh 0.1.0
 set -euo pipefail
 version="${1:?usage: $0 VERSION}"
@@ -11,8 +12,7 @@ sha() {
   [[ "$s" =~ ^[0-9a-f]{64}$ ]] || { echo "no checksum for $1" >&2; exit 1; }
   printf %s "$s"
 }
-arm_mac=$(sha aarch64-apple-darwin)
-intel_mac=$(sha x86_64-apple-darwin)
+mac=$(sha universal-apple-darwin)
 arm_linux=$(sha aarch64-unknown-linux-gnu)
 intel_linux=$(sha x86_64-unknown-linux-gnu)
 cat > "$(dirname "$0")/../Formula/devdeck.rb" <<RUBY
@@ -27,16 +27,10 @@ class Devdeck < Formula
     strategy :github_latest
   end
 
-  # Prebuilt release binaries; the macOS ones are signed and notarized.
+  # Prebuilt release binaries; the macOS one is universal, signed and notarized.
   on_macos do
-    on_arm do
-      url "${base}/devdeck-v${version}-aarch64-apple-darwin.tar.gz"
-      sha256 "${arm_mac}"
-    end
-    on_intel do
-      url "${base}/devdeck-v${version}-x86_64-apple-darwin.tar.gz"
-      sha256 "${intel_mac}"
-    end
+    url "${base}/devdeck-v${version}-universal-apple-darwin.tar.gz"
+    sha256 "${mac}"
   end
 
   on_linux do
