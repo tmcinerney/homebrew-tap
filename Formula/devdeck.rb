@@ -1,7 +1,7 @@
 class Devdeck < Formula
   desc "Terminal dashboard and CLI for every running devenv stack"
   homepage "https://github.com/tmcinerney/devdeck"
-  version "0.1.0"
+  version "0.3.0"
   license "MIT"
 
   livecheck do
@@ -9,26 +9,20 @@ class Devdeck < Formula
     strategy :github_latest
   end
 
-  # Prebuilt release binaries; the macOS ones are signed and notarized.
+  # Prebuilt release binaries; the macOS one is universal, signed and notarized.
   on_macos do
-    on_arm do
-      url "https://github.com/tmcinerney/devdeck/releases/download/v0.1.0/devdeck-v0.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "1f051dda1a563eb71bab1d28a2566bf931cb98e4090bcd4fc7a0f82e94d5f489"
-    end
-    on_intel do
-      url "https://github.com/tmcinerney/devdeck/releases/download/v0.1.0/devdeck-v0.1.0-x86_64-apple-darwin.tar.gz"
-      sha256 "9941c5f453fba79903587dd27286b7c1189d16aa532294559365ab7e1d6c809d"
-    end
+    url "https://github.com/tmcinerney/devdeck/releases/download/v0.3.0/devdeck-v0.3.0-universal-apple-darwin.tar.gz"
+    sha256 "a5ef7539af289dae00a16b0d5cea32cb0c97af24343a96865a7aecc703d959a3"
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/tmcinerney/devdeck/releases/download/v0.1.0/devdeck-v0.1.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "1833fbd3d1e72ca3e2fe95535f87a44add65414f239534b5ec09a7273e35766d"
+      url "https://github.com/tmcinerney/devdeck/releases/download/v0.3.0/devdeck-v0.3.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "0be1d80015ca084e57b5ab0a3ddded416e67d9a358892b560254b63d37370b0f"
     end
     on_intel do
-      url "https://github.com/tmcinerney/devdeck/releases/download/v0.1.0/devdeck-v0.1.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "b5d71a391965381fb5d3c77513c3ea92acb0804520e8fb17fbabcca3f8f42db3"
+      url "https://github.com/tmcinerney/devdeck/releases/download/v0.3.0/devdeck-v0.3.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "a2252d6d5275448307ce394d79cc39d69b75febd6587179cea1a398d4e092c17"
     end
   end
 
