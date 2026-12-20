@@ -12,12 +12,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write
-      pull-requests: write
+      contents: write # the job commits the bump to main
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: true # the job pushes the bump branch
+          persist-credentials: true # the job pushes the bump to main
 
       - name: Update the formula for the latest public release
         id: update
@@ -38,40 +37,23 @@ jobs:
             exit 0
           fi
 
-          branch="automation/devdeck-v${version}"
-          if gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq 'length > 0' | grep -qx true; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
           # Prebuilt release binaries: rewrite the formula from the release's .sha256 files.
           scripts/devdeck-formula.sh "$version"
+          ruby -c Formula/devdeck.rb
 
           {
             echo "changed=true"
             echo "version=$version"
-            echo "branch=$branch"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Open formula bump pull request
+      - name: Commit the bump to main
         if: steps.update.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.update.outputs.version }}
-          BRANCH: ${{ steps.update.outputs.branch }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # A prior run can leave this deterministic automation branch behind
-          # after its PR is closed or manually removed. Recreate it from main
-          # instead of failing with a non-fast-forward push on every later run.
-          git switch -C "$BRANCH"
           git add Formula/devdeck.rb
-          git commit -m "chore(devdeck): bump to v${VERSION}"
-          git push --force-with-lease origin "$BRANCH"
-          gh pr create \
-            --base main \
-            --head "$BRANCH" \
-            --title "chore(devdeck): bump devdeck to v${VERSION}" \
-            --body "Automated update for [devdeck v${VERSION}](https://github.com/tmcinerney/devdeck/releases/tag/v${VERSION})."
+          git commit -m "chore(devdeck): bump devdeck to v${VERSION}"
+          git push origin HEAD:main
