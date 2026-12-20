@@ -61,4 +61,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Formula/devdeck.rb
           git commit -m "chore(devdeck): bump devdeck to v${VERSION}"
-          git push origin HEAD:main
+          # Over SSH with the deploy key checkout set up (core.sshCommand); origin is
+          # HTTPS with the read-only token.
+          git push "git@github.com:${GITHUB_REPOSITORY}.git" HEAD:main
