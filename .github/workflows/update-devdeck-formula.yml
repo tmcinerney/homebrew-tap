@@ -12,10 +12,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write # the job commits the bump to main
+      contents: read # the push uses the deploy key, not this token
     steps:
+      # protect-main admits only deploy keys and the owner, so the bump is pushed over
+      # SSH with the tap's write deploy key (TAP_DEPLOY_KEY; kept in 1Password as
+      # HOMEBREW_TAP_DEPLOY_KEY). GitHub Actions can't be a bypass actor on a personal
+      # account's repository.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ssh-key: ${{ secrets.TAP_DEPLOY_KEY }}
           persist-credentials: true # the job pushes the bump to main
 
       - name: Update the formula for the latest public release
