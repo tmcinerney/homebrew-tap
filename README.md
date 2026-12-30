@@ -30,9 +30,40 @@ brew install tmcinerney/tap/<formula>
 | [`voiceink-personal`](https://github.com/tmcinerney/VoiceInk) | Unofficial personal build of VoiceInk (signed & notarized) |
 | `kensington-konnect` | Kensington Konnect utility |
 
-## Formula updates
+## Release updates
 
-The scheduled **Update devdeck formula** and **Update Beckon cask** workflows
-check each project's latest public release daily and open a pull request with the
-new checksum. They can also be run manually from the Actions page. Formula
-changes stay reviewable; merging the pull request publishes the update to this tap.
+**Update devdeck formula** checks for a new release daily. **Check Beckon cask
+update** starts checking releases after the cask moves to Swift. It verifies the
+published ZIP and shows the proposed cask diff in the job log for review.
+
+### Beckon Swift cask
+
+The first Swift release changes the executable path. The updater leaves the
+Rust cask alone until that change has been reviewed. To check a proposed cask
+against the matching release, run
+`scripts/beckon-cask.sh --check "$version" "$archive"`.
+
+Set `version` and `archive` to the newer release version and its final notarized
+ZIP. The verification needs Apple Silicon, macOS 14 or later, and Xcode
+command-line tools.
+
+```sh
+candidate="$(mktemp -d)/beckon.rb"
+scripts/beckon-cask.sh "$version" "$archive" > "$candidate" &&
+  diff -u Casks/beckon.rb "$candidate"
+```
+
+Compare the SHA-256 with the released asset and test the upgrade before
+replacing `Casks/beckon.rb` with the reviewed result. The same cask token
+installs `Beckon.app` and changes the linked command from `beckon` to
+`beckonctl`. The new app requires Apple Silicon and macOS 13 or later.
+
+The Swift app has its own bundle identifier. Review its local permissions on
+first launch. Check existing assignments in the app while keeping the Rust
+configuration available. A Homebrew upgrade runs the previous cask's uninstall
+instructions, which remove the Rust launch agent if Homebrew finds it. Keep its
+configuration and service setup available for rollback.
+
+To roll back, uninstall the Swift cask without `--zap` and reinstall the old
+cask and ZIP from the matching tap and Beckon revisions. Restore the Rust
+service with the same setup used before the upgrade.
