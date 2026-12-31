@@ -21,6 +21,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          # The system Bash on macOS can continue after a failed [[ ]] under set -e.
+          fail() { echo "$*" >&2; exit 1; }
           cask=Casks/beckon.rb
           if ! grep -Fxq '  binary "#{appdir}/Beckon.app/Contents/Helpers/beckonctl"' "$cask"; then
             echo "The first Swift cask update requires a reviewed Rust-to-Swift migration."
@@ -30,11 +32,12 @@ jobs:
           repository=tmcinerney/beckon
           release=$(gh api "repos/$repository/releases/latest")
           tag=$(jq -er 'select(.draft == false and .prerelease == false) | .tag_name' <<<"$release")
-          [[ "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          [[ "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] ||
+            fail "Expected a stable Beckon release tag."
           version=${tag#v}
           # shellcheck disable=SC2016 # Ruby receives the literal regex.
-          current=$(ruby -ne 'puts $1 if /^  version "([0-9]+\.[0-9]+\.[0-9]+)"$/.match($_)' "$cask")
-          [[ -n "$current" ]]
+          current=$(ruby -EUTF-8 -ne 'puts $1 if /^  version "([0-9]+\.[0-9]+\.[0-9]+)"$/.match($_)' "$cask")
+          [[ -n "$current" ]] || fail "Could not read the current cask version."
           if ! ruby -e 'exit((ARGV[0].split(".").map(&:to_i) <=> ARGV[1].split(".").map(&:to_i)) > 0 ? 0 : 1)' "$version" "$current"; then
             echo "The latest release does not advance the current cask."
             exit 0
@@ -42,11 +45,11 @@ jobs:
 
           zip="Beckon-$version.zip"
           digest=$(jq -er --arg name "$zip" '.assets[] | select(.name == $name and .state == "uploaded") | .digest' <<<"$release")
-          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || fail "Expected one uploaded ZIP with a SHA-256 digest."
           gh release download "$tag" --repo "$repository" --pattern "$zip" --dir "$RUNNER_TEMP"
           archive="$RUNNER_TEMP/$zip"
           local_digest=$(shasum -a 256 "$archive")
-          [[ "${local_digest%% *}" == "${digest#sha256:}" ]]
+          [[ "${local_digest%% *}" == "${digest#sha256:}" ]] || fail "Downloaded ZIP checksum mismatch."
 
           candidate="$RUNNER_TEMP/beckon.rb"
           scripts/beckon-cask.sh "$version" "$archive" > "$candidate"

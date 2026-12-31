@@ -21,7 +21,7 @@ tap="$(cd "$(dirname "$0")/.." && pwd -P)"
 cask="$tap/Casks/beckon.rb"
 grep -Fxq '  binary "#{appdir}/Beckon.app/Contents/Helpers/beckonctl"' "$cask" ||
   fail "Review the Swift app and helper paths before updating the Rust cask."
-current="$(/usr/bin/ruby -ne 'puts $1 if /^  version "([^"]+)"$/.match($_)' "$cask")"
+current="$(/usr/bin/ruby -EUTF-8 -ne 'puts $1 if /^  version "([^"]+)"$/.match($_)' "$cask")"
 [[ "$current" =~ ^$version_pattern$ ]] || fail "Could not read the current cask version."
 /usr/bin/ruby -e '
   mode = ARGV.shift
