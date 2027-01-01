@@ -25,27 +25,57 @@ brew install tmcinerney/tap/<formula>
 
 | Cask | Description |
 |---|---|
-| [`beckon`](https://github.com/tmcinerney/beckon) | Agent status and focus keys for the Creator Micro, Glove80 and other pads (signed & notarized) |
+| [`beckon`](https://beckon.trav.sh/) | Bind Creator Micro 2 keys to Mac shortcuts and agent sessions |
 | [`soundscope`](https://github.com/tmcinerney/SoundScope) | Native macOS floating audio visualizer bar + zero-latency AUv2 DAW send plugin (signed & notarized) |
 | [`voiceink-personal`](https://github.com/tmcinerney/VoiceInk) | Unofficial personal build of VoiceInk (signed & notarized) |
 | `kensington-konnect` | Kensington Konnect utility |
 
+### Install Beckon
+
+Beckon requires Apple Silicon and macOS 13 or later. For a new installation, run
+
+```sh
+brew install --cask tmcinerney/tap/beckon
+```
+
+**Upgrading from Rust or a Swift preview?** Follow the
+[migration guide](https://github.com/tmcinerney/beckon/blob/main/MIGRATING.md)
+first. Back up your settings privately and stop the old controller. The Swift
+app supports the Creator Micro 2. Recreate any Rust bindings you need on
+the Micro. Glove80 and MacBook hotkeys are no longer supported.
+
+If Homebrew installed the old cask, run
+`brew upgrade --cask tmcinerney/tap/beckon`. The previous cask can remove
+its launch agent during the upgrade. Keep its configuration and service
+setup available for rollback. Avoid `--zap`, which can delete your settings.
+
+Open Beckon, review macOS permissions and check your pad assignments.
+The cask links `beckonctl` in place of the old `beckon` command. To let
+agents bind keys, turn on **Device → Allow command-line access**.
+
+To roll back, uninstall the Swift cask without `--zap` and reinstall the old
+cask and ZIP from the matching tap and Beckon revisions. Restore the Rust
+service with the same setup used before the upgrade.
+
 ## Release updates
 
 **Update devdeck formula** checks for a new release daily. **Check Beckon cask
-update** starts checking releases after the cask moves to Swift. It verifies the
-published ZIP and shows the proposed cask diff in the job log for review.
+update** checks daily for a newer stable release. It verifies the published ZIP
+and shows the proposed cask diff in the job log for review.
 
-### Beckon Swift cask
+### Verify a Beckon release
 
-The first Swift release changes the executable path. The updater leaves the
-Rust cask alone until that change has been reviewed. To check a proposed cask
-against the matching release, run
-`scripts/beckon-cask.sh --check "$version" "$archive"`.
+Verification requires Apple Silicon, macOS 14 or later and Xcode command-line
+tools. Set `version` to the release number without the leading `v` and
+`archive` to the path of the notarized ZIP.
 
-Set `version` and `archive` to the newer release version and its final notarized
-ZIP. The verification needs Apple Silicon, macOS 14 or later, and Xcode
-command-line tools.
+To check the current cask against the matching release, run
+
+```sh
+scripts/beckon-cask.sh --check "$version" "$archive"
+```
+
+To preview an update to a newer release, run
 
 ```sh
 candidate="$(mktemp -d)/beckon.rb"
@@ -54,16 +84,4 @@ scripts/beckon-cask.sh "$version" "$archive" > "$candidate" &&
 ```
 
 Compare the SHA-256 with the released asset and test the upgrade before
-replacing `Casks/beckon.rb` with the reviewed result. The same cask token
-installs `Beckon.app` and changes the linked command from `beckon` to
-`beckonctl`. The new app requires Apple Silicon and macOS 13 or later.
-
-The Swift app has its own bundle identifier. Review its local permissions on
-first launch. Check existing assignments in the app while keeping the Rust
-configuration available. A Homebrew upgrade runs the previous cask's uninstall
-instructions, which remove the Rust launch agent if Homebrew finds it. Keep its
-configuration and service setup available for rollback.
-
-To roll back, uninstall the Swift cask without `--zap` and reinstall the old
-cask and ZIP from the matching tap and Beckon revisions. Restore the Rust
-service with the same setup used before the upgrade.
+replacing `Casks/beckon.rb` with the reviewed result.

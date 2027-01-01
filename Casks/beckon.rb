@@ -1,10 +1,10 @@
 cask "beckon" do
-  version "0.5.0"
-  sha256 "142b5c3379b873231ee8bb387bc18d794ecec2175acbfdc730045d6a82c35d2c"
+  version "0.12.0"
+  sha256 "5d8d1a6046ebbc48c7cc7fe8e9b28bf9f71f56d5129bd5336b8db0803898c784"
 
   url "https://github.com/tmcinerney/beckon/releases/download/v#{version}/Beckon-#{version}.zip"
   name "Beckon"
-  desc "Agent status and focus keys for macro pads such as the Creator Micro"
+  desc "Bind Creator Micro 2 keys to Mac shortcuts and agent sessions"
   homepage "https://github.com/tmcinerney/beckon"
 
   livecheck do
@@ -13,23 +13,19 @@ cask "beckon" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: :sonoma
+  depends_on macos: :ventura
 
   app "Beckon.app"
-  binary "#{appdir}/Beckon.app/Contents/MacOS/beckon"
+  binary "#{appdir}/Beckon.app/Contents/Helpers/beckonctl"
 
-  uninstall launchctl: "sh.trav.beckond"
-
-  zap trash: [
-    "~/.config/beckon",
-    "~/.local/state/beckon",
-    "~/Library/Logs/beckon",
-  ]
+  zap :not_required
 
   caveats <<~EOS
-    Beckon's config and LaunchAgent aren't installed by this cask. On a
-    mac-config Mac, run mac-config's beckon/install.sh; on a Nix Mac, dotfiles
-    manages them. Then pair with Work Louder Input:
-      beckon inputkit pair --device creator-micro
+    Open Beckon.app to set up your pad. If you used the Rust version,
+    keep its configuration for rollback and review your bindings and
+    device permissions in the new app.
+
+    For optional command-line access, use Device → Allow command-line access.
+    The Beckon Swift skill is bundled in Contents/Resources/skills/beckon-swift.
   EOS
 end
